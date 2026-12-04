@@ -29,6 +29,7 @@ The AI component handles the actual debugging and code repair process.
 **Step 1 — Code Ingestion**
 
 The developer provides:
+
 - The buggy Python source file.
 - The associated test file (pytest or unittest).
 - An optional error traceback.
@@ -129,30 +130,30 @@ This allows the system to evaluate not only whether a bug was fixed, but also ho
 
 The project follows a five-layer architecture:
 
-| Layer | Components | Responsibility |
-|---|---|---|
-| 1. Terminal Interface | Typer, Rich | Developer interaction and CLI commands |
-| 2. Static Preprocessing | Traceback Parser, Python AST, Ruff, Bandit | Error analysis, code extraction and validation |
-| 3. Agentic Core | LangGraph, Llama API, Pydantic | Root cause analysis, patch generation and retry orchestration |
-| 4. Execution Layer | Docker, pytest | Isolated execution and automated testing |
-| 5. BDA Analytics | Apache Parquet, SQLite, PySpark | Telemetry storage and historical analytics |
+| Layer                   | Components                                 | Responsibility                                                |
+| ----------------------- | ------------------------------------------ | ------------------------------------------------------------- |
+| 1. Terminal Interface   | Typer, Rich                                | Developer interaction and CLI commands                        |
+| 2. Static Preprocessing | Traceback Parser, Python AST, Ruff, Bandit | Error analysis, code extraction and validation                |
+| 3. Agentic Core         | LangGraph, Llama API, Pydantic             | Root cause analysis, patch generation and retry orchestration |
+| 4. Execution Layer      | Docker, pytest                             | Isolated execution and automated testing                      |
+| 5. BDA Analytics        | Apache Parquet, SQLite, PySpark            | Telemetry storage and historical analytics                    |
 
 ## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Programming Language | Python 3.11+ |
-| CLI | Typer, Rich |
-| Agent Orchestration | LangGraph |
-| LLM | Meta Llama API |
-| Structured Outputs | Pydantic |
-| Code Analysis | Python AST |
-| Static Analysis | Ruff, Bandit |
-| Patch Management | Unified Diff |
-| Sandboxed Execution | Docker, docker-py |
-| Automated Testing | pytest, unittest |
-| Telemetry Storage | Apache Parquet, SQLite |
-| Big Data Processing | Apache Spark / PySpark |
+| Component            | Technology             |
+| -------------------- | ---------------------- |
+| Programming Language | Python 3.11+           |
+| CLI                  | Typer, Rich            |
+| Agent Orchestration  | LangGraph              |
+| LLM                  | Meta Llama API         |
+| Structured Outputs   | Pydantic               |
+| Code Analysis        | Python AST             |
+| Static Analysis      | Ruff, Bandit           |
+| Patch Management     | Unified Diff           |
+| Sandboxed Execution  | Docker, docker-py      |
+| Automated Testing    | pytest, unittest       |
+| Telemetry Storage    | Apache Parquet, SQLite |
+| Big Data Processing  | Apache Spark / PySpark |
 
 ## Usage
 
@@ -185,11 +186,11 @@ The system will be evaluated using a curated collection of buggy Python programs
 
 Key evaluation metrics include:
 
-| Metric | Description |
-|---|---|
-| Pass@1 | Percentage of bugs successfully fixed on the first attempt |
-| Pass@5 | Percentage of bugs fixed within five attempts |
-| Mean Iterations-to-Fix | Average number of repair iterations required |
+| Metric                  | Description                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------ |
+| Pass@1                  | Percentage of bugs successfully fixed on the first attempt                     |
+| Pass@5                  | Percentage of bugs fixed within five attempts                                  |
+| Mean Iterations-to-Fix  | Average number of repair iterations required                                   |
 | Safety Guard Catch Rate | Number of invalid or potentially destructive patches rejected before execution |
 
 The complete hybrid system will also be compared against a Zero-Shot Llama baseline to evaluate the contribution of AST analysis, validation, and iterative repair.
@@ -203,6 +204,7 @@ The system is designed as a standalone, terminal-based developer tool running on
 ## Future Scope
 
 Potential extensions include:
+
 - Repository-level debugging and multi-file code analysis.
 - Support for additional programming languages.
 - Automated regression test generation.
@@ -222,5 +224,6 @@ The project draws inspiration from research in Automated Program Repair (APR), p
 
 *Combining intelligent code analysis, execution-guided repair, and data-driven evaluation to make debugging more autonomous and reliable.*
 
-Bantupalli Lakshit Rahul 
+Bantupalli Lakshit Rahul
 Pranav Narwade
+Abhishek Gangwar
